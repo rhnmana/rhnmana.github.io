@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI & Perbandingan Tinggi Proporsional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR_Kxb6m3EV-LNgZWkNDkQlmjqzhSk_yWb-dvxVbFMHw&s=10" alt="" height="50px" width="50px" style="margin-right: 10px;">
+        <h1>Kalkulator BMI & Perbandingan Proporsi Tubuh</h1>
+        <p>Visualisasi Komposisi Tubuh Terinspirasi oleh Height Comparison</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="grid-layout">
+            <div class="grid-col">
+                <div class="section-title">Input Data Fisik</div>
+                <div class="card">
+                    <div class="form-group">
+                        <label>Kategori Satuan Tinggi:</label>
+                        <select id="unitSelect" onchange="toggleUnits()">
+                            <option value="metric">Metrik (Sentimeter)</option>
+                            <option value="feet">Kaki/Inci (Feet/Inches)</option>
+                        </select>
+                    </div>
+
+                    <div id="metricGroup" class="form-group">
+                        <label for="heightCm">Tinggi Badan (cm):</label>
+                        <input type="number" id="heightCm" value="170" min="50" max="250" oninput="hitungBMI()">
+                    </div>
+
+                    <div id="feetGroup" class="form-group" style="display: none;">
+                        <label>Tinggi Badan (Feet & Inches):</label>
+                        <div class="feet-input-row">
+                            <input type="number" id="heightFt" value="5" min="1" max="8" placeholder="Ft" oninput="hitungBMI()">
+                            <input type="number" id="heightIn" value="7" min="0" max="11" placeholder="In" oninput="hitungBMI()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weightKg">Berat Badan (kg):</label>
+                        <input type="number" id="weightKg" value="65" min="10" max="300" oninput="hitungBMI()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jenis Kelamin:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="genderM" name="gender" value="pria" checked onclick="hitungBMI()">
+                                <label for="genderM">Pria</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="genderF" name="gender" value="wanita" onclick="hitungBMI()">
+                                <label for="genderF">Wanita</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top:20px;">Hasil & Ringkasan</div>
+                <div class="result-box">
+                    <div class="bmi-status" id="statusLabel">Normal (Ideal)</div>
+                    <div class="bmi-value" id="bmiLabel">22.5</div>
+                    <div id="suggestionLabel" class="suggestion-text">
+                        Pertahankan pola makan bergizi seimbang dan olahraga teratur.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-col">
+                <div class="section-title">Kanvas Perbandingan Tinggi & Bentuk</div>
+                
+                <div class="comparison-stage">
+                    <div class="ruler-y">
+                        <div class="ruler-mark" style="bottom: 80%;"><span>200 cm</span></div>
+                        <div class="ruler-mark" style="bottom: 60%;"><span>150 cm</span></div>
+                        <div class="ruler-mark" style="bottom: 40%;"><span>100 cm</span></div>
+                        <div class="ruler-mark" style="bottom: 20%;"><span>50 cm</span></div>
+                        <div class="ruler-mark" style="bottom: 0%;"><span>0 cm</span></div>
+                    </div>
+
+                    <div class="avatar-stage-area">
+                        <div id="avatarContainer" class="avatar-wrapper">
+                            <svg id="bodySvg" viewBox="0 0 100 200" preserveAspectRatio="xMidYEnd meet">
+                                <ellipse cx="50" cy="195" rx="25" ry="4" fill="rgba(0,0,0,0.15)"/>
+                                <circle id="vHead" cx="50" cy="25" r="14" fill="#FFE5BF" stroke="#F62440" stroke-width="2"/>
+                                <rect id="vNeck" x="47" y="39" width="6" height="8" fill="#FFE5BF" stroke="#F62440" stroke-width="1.5"/>
+                                <rect id="vTorso" x="33" y="47" width="34" height="70" rx="10" fill="#FFF2DB" stroke="#F62440" stroke-width="2"/>
+                                <line id="vArmL" x1="33" y1="52" x2="23" y2="115" stroke="#F62440" stroke-width="7" stroke-linecap="round"/>
+                                <line id="vArmR" x1="67" y1="52" x2="77" y2="115" stroke="#F62440" stroke-width="7" stroke-linecap="round"/>
+                                <line id="vLegL" x1="41" y1="117" x2="41" y2="192" stroke="#F62440" stroke-width="9" stroke-linecap="round"/>
+                                <line id="vLegR" x1="59" y1="117" x2="59" y2="192" stroke="#F62440" stroke-width="9" stroke-linecap="round"/>
+                            </svg>
+                            <div id="heightTag" class="height-tag">170 cm</div>
+                        </div>
+                    </div>
+
+                    <div class="ground-line"></div>
+                </div>
+                <div id="scaleText" class="scale-info">Proporsi: Ideal</div>
+            </div>
+        </div>
+
+        <div class="section-title">Rumus Perhitungan BMI</div>
+        <div class="formula-box">
+            <p><strong>BMI = Berat Badan (kg) / [Tinggi Badan (m)]²</strong></p>
+            <p class="formula-note">*Sistem mengonversi otomatis satuan kaki/inci secara presisi: 1 kaki = 0.3048 m, 1 inci = 0.0254 m.</p>
+        </div>
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi4JRFVSVu3SxWPIA9k6-lWYG0FrE474472f3S-KVCQA&s=10" alt="">
+        </div>
+
+        <div class="article-section">
+            <div class="section-title">Artikel Medis Komprehensif: Risiko Kesehatan Malnutrisi dan Obesitas terhadap Fisiologi Tubuh</div>
+            
+            <div class="article-card">
+                <div class="article-subtitle">Kategori 1: Risiko Klinis Kekurangan Berat Badan (Underweight / BMI &lt; 18.5)</div>
+                <p>Kondisi kekurangan berat badan atau <em>underweight</em> sering kali diabaikan karena fokus global kesehatan modern lebih tertuju pada epidemi obesitas. Namun, dari sudut pandang klinis, memiliki nilai BMI di bawah 18.5 mencerminkan adanya ketidakseimbangan energi kronis di mana tubuh kekurangan makronutrien (karbohidrat, protein, lemak) serta mikronutrien esensial (vitamin dan mineral). Kondisi ini memaksa tubuh memasuki mode katabolik, memecah jaringan simpanan internal demi mempertahankan fungsi organ-organ vital seperti otak dan jantung.</p>
+                
+                <span class="badge badge-ringan">Kasus Ringan dan Manifestasi Jangka Pendek</span>
+                <p class="article-text">Pada tahap awal atau kasus ringan, kekurangan berat badan akan bermanifestasi secara fisik melalui penurunan sistem imun tubuh yang signifikan. Individu menjadi sangat rentan terhadap infeksi musiman seperti influenza dan rhinovirus karena defisit energi membatasi produksi sel darah putih (leukosit) dan imunoglobulin. Selain itu, penderita umumnya mengeluhkan keletihan atau kelesuan konstan (<em>chronic fatigue</em>). Hal ini dipicu oleh rendahnya cadangan glikogen di otot dan hati, dikombinasikan dengan kecenderungan anemia defisiensi besi yang membatasi kapasitas hemoglobin dalam mengikat sel oksigen ke seluruh jaringan.</p>
+                <p class="article-text">Dampak eksternal lainnya melibatkan kesehatan jaringan ektoderm. Kekurangan asam lemak esensial dan zink menyebabkan gangguan pada folikel rambut, memicu kerontokan dini (<em>telogen effluvium</em>), serta membuat kulit kehilangan elastisitasnya menjadi sangat kering, kusam, dan rentan terhadap inflamasi dermatologis ringan.</p>
+                
+                <span class="badge badge-berat">Kasus Berat dan Komplikasi Jangka Panjang Kronis</span>
+                <p class="article-text">Jika kondisi <em>underweight</em> berlangsung selama bertahun-tahun tanpa adanya intervensi nutrisi, komplikasi akan berkembang ke tingkat sistemik yang mengancam jiwa. Salah satu ancaman terbesar pada sistem muskuloskeletal adalah penurunan densitas massa tulang secara progresif yang memicu osteoporosis dini. Tanpa asupan kalsium dan vitamin D yang memadai, serta hilangnya bantalan mekanis dari jaringan lemak, osteoklas (sel penghancur tulang) akan bekerja lebih dominan daripada osteoblas, meningkatkan risiko patah tulang esensial pada area panggul dan tulang belakang.</p>
+                <p class="article-text">Pada sistem reproduksi, defisit lemak tubuh di bawah batas kritis akan mengacaukan poros hipotalamus-hipofisis-gonad. Pada wanita, hal ini menghentikan sekresi hormon estrogen dan progesteron secara drastis, menyebabkan hilangnya siklus menstruasi (amenore) yang berkepanjangan dan memicu infertilitas (kemandulan). Pada kasus yang ekstrem seperti <em>anorexia nervosa</em>, tubuh akan mengalami atrofi otot jantung (penyusutan otot jantung), memicu aritmia atau detak jantung tidak teratur, hipotensi berat, kegagalan fungsi sirkulasi, hingga peningkatan risiko kematian mendadak pasca-operasi bedah akibat ketidakseimbangan elektrolit.</p>
+            </div>
+
+            <div class="article-card">
+                <div class="article-subtitle">Kategori 2: Risiko Klinis Kelebihan Berat Badan & Obesitas (Overweight & Obesity / BMI &ge; 25.0)</div>
+                <p>Kelebihan berat badan (BMI 25.0 - 29.9) dan obesitas (BMI &ge; 30.0) diakui oleh World Health Organization (WHO) sebagai salah satu tantangan kesehatan global paling mematikan di abad ini. Penumpukan jaringan adiposa (lemak) yang berlebihan—terutama lemak viseral yang mengelilingi organ dalam—bukan sekadar masalah estetika. Jaringan lemak berlebih bertindak sebagai organ endokrin aktif yang terus-menerus memproduksi sitokin pro-inflamasi (seperti TNF-alpha dan Interleukin-6). Hal ini menempatkan seluruh sistem fisiologis tubuh manusia berada dalam kondisi peradangan kronis tingkat rendah (<em>low-grade chronic inflammation</em>) yang merusak pembuluh darah secara perlahan.</p>
+                
+                <span class="badge badge-ringan">Kasus Ringan dan Keluhan Fisik Jangka Pendek</span>
+                <p class="article-text">Secara jangka pendek, kelebihan berat badan memberikan beban mekanis berlebih pada sistem struktural tubuh. Jaringan tulang rawan pada sendi-sendi utama, khususnya lutut (<em>genu</em>) dan pergelangan kaki, akan mengalami pengikisan lebih cepat, menimbulkan penyakit nyeri sendi dini yang dikenal sebagai <em>Osteoartritis</em>. Pengidap juga sering mengeluhkan hilangnya toleransi aktivitas fisik; kardiorespirasi bekerja dua kali lipat lebih keras, menyebabkan kondisi mudah terengah-engah dan kelelahan akut meski hanya melakukan aktivitas rumah tangga ringan.</p>
+                <p class="article-text">Masalah fungsional lain yang sering terjadi adalah gangguan saluran pernapasan saat tidur atau <em>Obstructive Sleep Apnea</em> (OSA). Penumpukan lemak di sekitar jaringan leher mempersempit trakea, memicu dengkuran parah dan episode henti napas sesaat saat tidur yang menurunkan saturasi oksigen otak. Di sisi pencernaan, tekanan intra-abdominal yang tinggi memaksa asam lambung naik kembali ke kerongkongan, memicu gejala refluks asam lambung atau GERD (<em>Gastroesophageal Reflux Disease</em>) yang menimbulkan rasa terbakar di dada secara berulang.</p>
+                
+                <span class="badge badge-berat">Kasus Berat dan Penyakit Degeneratif Kronis</span>
+                <p class="article-text">Dalam jangka panjang, kondisi obesitas yang tidak terkontrol hampir dipastikan bermuara pada sindrom metabolik dan penyakit tidak menular (PTM) yang mematikan. Lonjakan asam lemak bebas di dalam darah menyumbat reseptor insulin pada sel, memicu terjadinya resistensi insulin parah yang menjadi cikal bakal utama penyakit Diabetes Melitus Tipe 2. Ketika pankreas tidak lagi mampu mengompensasi produksi insulin, kadar glukosa darah akan melonjak tidak terkendali, merusak saraf tepi (neuropati) dan sistem penyaringan ginjal (nefropati).</p>
+                <p class="article-text">Di bidang kardiovaskular, lipid atau kolesterol yang tinggi akan membentuk plak kaku di dinding arteri (aterosklerosis). Penyumbatan ini memicu Hipertensi esensial dan meningkatkan risiko pecah atau tersumbatnya pembuluh darah, yang berujung pada Penyakit Jantung Koroner (serangan jantung) serta Stroke iskemia. Selain itu, hati akan mengalami infiltrasi lemak yang dikenal sebagai <em>Non-Alcoholic Fatty Liver Disease</em> (NAFLD), yang jika dibiarkan dapat memicu peradangan hebat (sirosis) hingga gagal hati total. Terakhir, studi onkologi modern mengonfirmasi bahwa lingkungan pro-inflamasi akibat obesitas meningkatkan risiko mutasi genetik yang memicu kanker ganas, termasuk kanker kolorektal (usus besar), kanker payudara pada wanita pasca-menopause, dan adenokarsinoma rahim.</p>
+            </div>
+            
+            <div class="article-card" style="background-color: #FFF2DB; border-color: #F62440;">
+                <div class="article-subtitle" style="margin-bottom: 5px;">Kesimpulan Medis</div>
+                <p class="article-text" style="margin-bottom: 0; font-style: italic;">Mempertahankan nilai Indeks Massa Tubuh (BMI) dalam rentang normal (18.5 - 24.9) bukan sekadar target kuantitatif kecantikan fisik, melainkan sebuah investasi preventif jangka panjang guna menjaga integritas selular, kestabilan hormonal, dan kesehatan fungsional organ tubuh dari ancaman mortalitas prematur.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
